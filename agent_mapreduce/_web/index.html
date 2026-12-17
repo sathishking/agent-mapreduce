@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Agent MapReduce · Swarm monitor</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="frame top">
+      <div class="brand">
+        <svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 16C11 16 8 5 16 5S21 16 28 16M4 16C11 16 8 27 16 27S21 16 28 16M4 16H28"/>
+          <path fill="currentColor" d="M2 14h4v4H2zM14 3h4v4h-4zM14 14h4v4h-4zM14 25h4v4h-4zM26 14h4v4h-4z"/>
+        </svg>
+        Agent MapReduce
+        <span>Swarm monitor</span>
+      </div>
+      <div class="tools">
+        <span id="source">Connecting</span>
+        <a class="link" href="https://github.com/sathishking/agent-mapreduce" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="frame">
+    <noscript>This monitor needs JavaScript to read progress events.</noscript>
+    <div id="transport" hidden>
+      <button id="play" class="primary" type="button">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path id="icon"/></svg>
+        <span id="playText">Play</span>
+      </button>
+      <button id="restart" type="button" aria-label="Restart synthetic replay" title="Restart replay">
+        <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 2v5h5M2 7a7 7 0 1 1 .4 5"/></svg>
+      </button>
+      <span id="position"></span>
+      <input id="seek" type="range" min="0" step="0.1" value="0" aria-label="Replay position in seconds">
+      <span id="duration"></span>
+      <select id="speed" aria-label="Replay speed">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+        <option value="4">4×</option>
+      </select>
+    </div>
+    <p id="notice" role="status">Loading runs…</p>
+    <div class="layout" hidden id="layout">
+      <nav aria-label="Swarms">
+        <div class="row navTitle"><h2>Swarms</h2><span id="runCount"></span></div>
+        <div id="runs"></div>
+        <p id="combined"></p>
+      </nav>
+      <main>
+        <div class="title">
+          <h1 id="name"></h1>
+          <span id="phase" role="status"></span>
+        </div>
+        <div id="meta"></div>
+        <p id="warning" hidden role="status"></p>
+        <div id="data" hidden>
+          <dl class="metrics">
+            <div><dt>Coverage</dt><dd id="coverage"></dd></div>
+            <div><dt>Active workers</dt><dd id="workers"></dd></div>
+            <div><dt>Shards saved</dt><dd id="saved"></dd></div>
+            <div><dt>Retries</dt><dd id="retries"></dd></div>
+            <div><dt>Failed</dt><dd id="failed"></dd></div>
+          </dl>
+          <div class="sheet">
+            <section class="diagram">
+              <div class="row"><h2>Worker flow</h2><span id="activity"></span></div>
+              <div class="stages" aria-hidden="true"><span>Select</span><span>Map</span><span>Reduce</span></div>
+              <div class="flow">
+                <div class="endpoint">
+                  <svg width="40" height="42" viewBox="0 0 40 42" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M3 12 20 3l17 9-17 9z" class="fill"/>
+                    <path d="M3 17v2l17 9 17-9v-2M3 24v2l17 9 17-9v-2M3 31l17 9 17-9"/>
+                  </svg>
+                  <strong id="selected"></strong><span>selected</span>
+                </div>
+                <svg class="bus" id="in" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div id="lanes"></div>
+                <svg class="bus" id="out" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div class="endpoint" id="result">
+                  <svg width="40" height="42" viewBox="0 0 40 42" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M5 3h21l9 9v27H5z" class="fill"/><path d="M26 3v10h9M11 18h18M11 24h18M11 30h11"/>
+                  </svg>
+                  <strong id="processed"></strong><span>processed</span>
+                </div>
+              </div>
+              <div id="caption"></div>
+            </section>
+            <section class="events">
+              <div class="row">
+                <h2>Event stream</h2>
+                <select id="filter" aria-label="Filter event stream">
+                  <option value="all">All</option>
+                  <option value="issues">Issues</option>
+                  <option value="runs">Runs</option>
+                </select>
+              </div>
+              <ol id="feed" tabindex="0" aria-label="Recent events, newest first. Times in UTC."></ol>
+            </section>
+            <section class="shards">
+              <div class="row">
+                <h2>Shards</h2>
+                <div id="pages" hidden>
+                  <button id="prev" type="button" aria-label="Previous shards">‹</button>
+                  <span id="range"></span>
+                  <button id="next" type="button" aria-label="Next shards">›</button>
+                </div>
+              </div>
+              <div id="tiles" role="group" aria-label="Choose a shard to inspect its history"></div>
+              <div class="key">
+                <span>Queued</span><span class="active">Mapping</span><span class="done">Saved</span>
+                <span class="reused">Reused</span><span class="failed">Failed</span>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+    <footer>
+      <span id="explain"></span>
+      <a class="link" href="https://github.com/sathishking/agent-mapreduce/tree/main/benchmarks" target="_blank" rel="noopener noreferrer">Measured benchmarks <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+
+  <dialog id="inspect" aria-labelledby="detailTitle">
+    <div class="row">
+      <h2 id="detailTitle"></h2>
+      <form method="dialog"><button type="submit" aria-label="Close shard details" autofocus>×</button></form>
+    </div>
+    <p id="detailMeta"></p>
+    <ol id="history"></ol>
+  </dialog>
+</body>
+</html>

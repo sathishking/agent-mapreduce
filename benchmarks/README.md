@@ -56,3 +56,19 @@ Resuming avoided 23 of the 24 **recovery** calls. Including the common first pas
 ```sh
 python3 benchmarks/recovery.py
 ```
+
+## Offline regression check
+
+```sh
+python3 benchmarks/quality_loop.py
+python3 benchmarks/quality_loop.py --iterations 3 --delay 0.5
+```
+
+Each pass runs the offline test suite (including local dashboard HTTP tests),
+replays the 240-record recovery trial, runs the literal baseline, and re-scores
+the saved Astra predictions. It does not rerun Astra, train a model, or start a
+background process. The JSON report records the time, a SHA-256 of the tested
+source, web assets, and fixtures, and counts from each check. The script stops
+with a nonzero exit after a failure or skip, including when loopback sockets
+are unavailable. It accepts one to five passes and up to 60 seconds between
+passes.

@@ -66,6 +66,20 @@ agent-mapreduce --help
 
 The runtime has no third-party Python dependencies. The optional Codex backend uses your existing Codex CLI.
 
+## Watch a swarm run
+
+In one terminal, start the local dashboard from the repository root:
+
+```sh
+python3 -m agent_mapreduce.dashboard --runs runs --port 8765
+```
+
+Open `http://127.0.0.1:8765/`. In another terminal, make a new run (for example, rerun the documentation example with `--out runs/docs-watch`). Each run appears as a separate swarm. The display shows queued, running, retried, completed, failed, and reused shards from the real `events.jsonl` stream. It does not show prompts, source text, credentials, or hidden model reasoning. The server binds only to this computer and is not a shared network service.
+
+For a **live local demo with two synthetic swarms**, run `python3 examples/swarm_demo.py` in the second terminal. The script slows down offline workers, forces one shard failure, and resumes it, so you can watch the retryable gap close. It makes no model calls. Use non-sensitive run-directory names; they appear in the viewer.
+
+For a static tour without running any models, open `http://127.0.0.1:8765/?demo=1` and use Play/Pause or the scrubber. The Vercel config serves only this static website and its clearly marked synthetic replay. It cannot read your local run logs. Design research used [Taste Search](https://tastelabs.com/search), with restrained status and terminal treatments drawn from [Superlog](https://superlog.sh/), [Bucket](https://bucket.co/), and [Linear](https://linear.app/).
+
 ## Use your own data
 
 Supply a nonempty UTF-8 JSONL file. Put one object per line with exactly two nonblank string fields. Give each record a unique, printable ID with no surrounding whitespace.

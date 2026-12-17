@@ -10,6 +10,7 @@ from pathlib import Path
 import tempfile
 
 from .core import Backend, InvalidResponse, compact, plan, validate
+from .events import event_stream
 from .report import markdown, summarize
 
 
@@ -81,12 +82,14 @@ def _read(path, run_id, index, shard):
     return None
 
 
-def _process(index, shard, *, backend: Backend, task, retries, run_id, checkpoints):
+def _process(index, shard, *, backend: Backend, task, retries, run_id, checkpoints, emit):
     path = checkpoints / f"{index:06d}.json"
     cached = _read(path, run_id, index, shard)
     if cached is not None:
+        emit("shard_reused", index, len(shard))
         return cached, None
-    for _ in range(retries + 1):
+    for attempt in range(1, retries + 2):
+        emit("shard_started", index, len(shard), attempt)
         try:
             response = backend.map([dict(item) for item in shard], task)
             rows = validate(shard, response)
@@ -97,7 +100,11 @@ def _process(index, shard, *, backend: Backend, task, retries, run_id, checkpoin
             error = type(exc).__name__
         else:
             _write(path, _checkpoint(run_id, index, rows))
+            emit("shard_done", index, len(shard), attempt)
             return rows, None
+        if attempt <= retries:
+            emit("shard_retry", index, len(shard), attempt)
+    emit("shard_failed", index, len(shard), retries + 1)
     return [], {"index": index, "attempts": retries + 1, "error": error}
 
 
@@ -138,10 +145,11 @@ def run(source: Path, out: Path, config: dict, backend: Backend, *,
         _write(out / "report.json", _document({"complete": False, "run_id": run_id}))
         _write(out / "report.md", b"# INCOMPLETE: run in progress or interrupted\n")
         _write(out / "results.jsonl", b"")
-        rows, failures = _map(shards, workers, backend=backend, task=config["task"],
-                              retries=retries, run_id=run_id, checkpoints=checkpoints)
-        report = summarize(manifest, run_id, shards, rows, failures)
-        _write(out / "results.jsonl", b"".join(compact(row) + b"\n" for row in rows))
-        _write(out / "report.md", markdown(report).encode())
-        _write(out / "report.json", _document(report))
-        return report
+        with event_stream(out / "events.jsonl", manifest, workers, resume) as emit:
+            rows, failures = _map(shards, workers, emit=emit, backend=backend, task=config["task"],
+                                  retries=retries, run_id=run_id, checkpoints=checkpoints)
+            report = summarize(manifest, run_id, shards, rows, failures)
+            _write(out / "results.jsonl", b"".join(compact(row) + b"\n" for row in rows))
+            _write(out / "report.md", markdown(report).encode())
+            _write(out / "report.json", _document(report))
+            return report
