@@ -1,0 +1,73 @@
+{
+  "abstention_rate_processed": {
+    "denominator": 24,
+    "numerator": 3,
+    "value": 0.125
+  },
+  "confusion_by_reference_label": {
+    "match": {
+      "match": 2,
+      "missing": 0,
+      "no_match": 5,
+      "uncertain": 1
+    },
+    "no_match": {
+      "match": 1,
+      "missing": 0,
+      "no_match": 7,
+      "uncertain": 0
+    },
+    "uncertain": {
+      "match": 1,
+      "missing": 0,
+      "no_match": 5,
+      "uncertain": 2
+    }
+  },
+  "coverage": {
+    "denominator": 24,
+    "numerator": 24,
+    "value": 1.0
+  },
+  "positive_precision": {
+    "denominator": 4,
+    "numerator": 2,
+    "value": 0.5
+  },
+  "positive_recall": {
+    "denominator": 8,
+    "numerator": 2,
+    "value": 0.25
+  },
+  "predictions": {
+    "rename-0352953d6eb3b4e0": "no_match",
+    "rename-05ba30cef25caeb7": "no_match",
+    "rename-06491597a4733c9b": "no_match",
+    "rename-075f92cf9c4d58d2": "no_match",
+    "rename-0fcca89e905e7fc7": "uncertain",
+    "rename-10e10653204abb23": "no_match",
+    "rename-110894dfb51fadd9": "no_match",
+    "rename-110ae9d4984f4ea6": "no_match",
+    "rename-14193001a793b161": "uncertain",
+    "rename-15f212efc6c3eef4": "no_match",
+    "rename-1969702b10ed2713": "no_match",
+    "rename-1c5d45324ed617a3": "no_match",
+    "rename-1ee0fa6fc6992362": "no_match",
+    "rename-20a2b4729a5e5473": "no_match",
+    "rename-20af28edffc7f1f5": "no_match",
+    "rename-219488d41c8e217c": "no_match",
+    "rename-29a7189335034f49": "no_match",
+    "rename-2a92eef0f10d8fd7": "match",
+    "rename-2cead420c32ea942": "uncertain",
+    "rename-334a2d3a6e1f225e": "no_match",
+    "rename-3584a749c0c90f65": "match",
+    "rename-371de80f199258b8": "match",
+    "rename-3bbc71fb79777dc8": "match",
+    "rename-493c41a064d69ed6": "no_match"
+  },
+  "three_class_agreement": {
+    "denominator": 24,
+    "numerator": 11,
+    "value": 0.4583333333333333
+  }
+}

@@ -155,3 +155,8 @@ false positives (counting uncertain references as not confirmed). Both runs
 had 100% selected coverage. This is a synthetic stress case, not a production
 estimate. Track selector recall, mapper precision and recall, execution
 coverage, and abstentions independently.
+
+## Additional live and regression evidence
+
+- [Astra rename-note benchmark](astra_rename/README.md): one three-worker run on 24 fixed synthetic notes, with replayable scoring and exact source quotes.
+- [Two offline regression passes](../evidence/offline-regression.json): 33 tests, zero skips per pass, scale, recovery, and selection checks. The tested digest is for the code before this evidence-only addition.

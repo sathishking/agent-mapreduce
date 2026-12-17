@@ -1,0 +1,166 @@
+{
+  "astra": {
+    "abstention_rate_processed": {
+      "denominator": 24,
+      "numerator": 8,
+      "value": 0.3333333333333333
+    },
+    "confusion_by_reference_label": {
+      "match": {
+        "match": 8,
+        "missing": 0,
+        "no_match": 0,
+        "uncertain": 0
+      },
+      "no_match": {
+        "match": 0,
+        "missing": 0,
+        "no_match": 8,
+        "uncertain": 0
+      },
+      "uncertain": {
+        "match": 0,
+        "missing": 0,
+        "no_match": 0,
+        "uncertain": 8
+      }
+    },
+    "coverage": {
+      "denominator": 24,
+      "numerator": 24,
+      "value": 1.0
+    },
+    "positive_precision": {
+      "denominator": 8,
+      "numerator": 8,
+      "value": 1.0
+    },
+    "positive_recall": {
+      "denominator": 8,
+      "numerator": 8,
+      "value": 1.0
+    },
+    "predictions": {
+      "rename-0352953d6eb3b4e0": "uncertain",
+      "rename-05ba30cef25caeb7": "no_match",
+      "rename-06491597a4733c9b": "no_match",
+      "rename-075f92cf9c4d58d2": "uncertain",
+      "rename-0fcca89e905e7fc7": "uncertain",
+      "rename-10e10653204abb23": "match",
+      "rename-110894dfb51fadd9": "uncertain",
+      "rename-110ae9d4984f4ea6": "no_match",
+      "rename-14193001a793b161": "uncertain",
+      "rename-15f212efc6c3eef4": "uncertain",
+      "rename-1969702b10ed2713": "no_match",
+      "rename-1c5d45324ed617a3": "no_match",
+      "rename-1ee0fa6fc6992362": "no_match",
+      "rename-20a2b4729a5e5473": "no_match",
+      "rename-20af28edffc7f1f5": "match",
+      "rename-219488d41c8e217c": "uncertain",
+      "rename-29a7189335034f49": "match",
+      "rename-2a92eef0f10d8fd7": "no_match",
+      "rename-2cead420c32ea942": "match",
+      "rename-334a2d3a6e1f225e": "match",
+      "rename-3584a749c0c90f65": "match",
+      "rename-371de80f199258b8": "match",
+      "rename-3bbc71fb79777dc8": "uncertain",
+      "rename-493c41a064d69ed6": "match"
+    },
+    "three_class_agreement": {
+      "denominator": 24,
+      "numerator": 24,
+      "value": 1.0
+    }
+  },
+  "frozen_rules": {
+    "abstention_rate_processed": {
+      "denominator": 24,
+      "numerator": 3,
+      "value": 0.125
+    },
+    "confusion_by_reference_label": {
+      "match": {
+        "match": 2,
+        "missing": 0,
+        "no_match": 5,
+        "uncertain": 1
+      },
+      "no_match": {
+        "match": 1,
+        "missing": 0,
+        "no_match": 7,
+        "uncertain": 0
+      },
+      "uncertain": {
+        "match": 1,
+        "missing": 0,
+        "no_match": 5,
+        "uncertain": 2
+      }
+    },
+    "coverage": {
+      "denominator": 24,
+      "numerator": 24,
+      "value": 1.0
+    },
+    "positive_precision": {
+      "denominator": 4,
+      "numerator": 2,
+      "value": 0.5
+    },
+    "positive_recall": {
+      "denominator": 8,
+      "numerator": 2,
+      "value": 0.25
+    },
+    "predictions": {
+      "rename-0352953d6eb3b4e0": "no_match",
+      "rename-05ba30cef25caeb7": "no_match",
+      "rename-06491597a4733c9b": "no_match",
+      "rename-075f92cf9c4d58d2": "no_match",
+      "rename-0fcca89e905e7fc7": "uncertain",
+      "rename-10e10653204abb23": "no_match",
+      "rename-110894dfb51fadd9": "no_match",
+      "rename-110ae9d4984f4ea6": "no_match",
+      "rename-14193001a793b161": "uncertain",
+      "rename-15f212efc6c3eef4": "no_match",
+      "rename-1969702b10ed2713": "no_match",
+      "rename-1c5d45324ed617a3": "no_match",
+      "rename-1ee0fa6fc6992362": "no_match",
+      "rename-20a2b4729a5e5473": "no_match",
+      "rename-20af28edffc7f1f5": "no_match",
+      "rename-219488d41c8e217c": "no_match",
+      "rename-29a7189335034f49": "no_match",
+      "rename-2a92eef0f10d8fd7": "match",
+      "rename-2cead420c32ea942": "uncertain",
+      "rename-334a2d3a6e1f225e": "no_match",
+      "rename-3584a749c0c90f65": "match",
+      "rename-371de80f199258b8": "match",
+      "rename-3bbc71fb79777dc8": "match",
+      "rename-493c41a064d69ed6": "no_match"
+    },
+    "three_class_agreement": {
+      "denominator": 24,
+      "numerator": 11,
+      "value": 0.4583333333333333
+    }
+  },
+  "run": {
+    "complete": true,
+    "fixture_sha256": "9fbdf4e344265e4967ef32ed06c7a81893e10086e946aa872b274026aa0b94e1",
+    "match_evidence": {
+      "rename-10e10653204abb23": "Make the visible name “Workspace”.",
+      "rename-20af28edffc7f1f5": "The title on the access tutorial should be “Workspace” rather than “Shared Area”.",
+      "rename-29a7189335034f49": "“Workspace” instead of “Group Area”",
+      "rename-2cead420c32ea942": "Public help now uses Workspace. Bring the web menu in line by replacing its outdated “Shared Hub” label.",
+      "rename-334a2d3a6e1f225e": "Remove “Our Group” from the home tab. Its replacement is “Workspace”.",
+      "rename-3584a749c0c90f65": "change the dashboard section title from team space to workspace.",
+      "rename-371de80f199258b8": "approved as “Workspace”; swap out the old label.",
+      "rename-493c41a064d69ed6": "The banner still reads “Team Space”. Put “Workspace” there before shipping."
+    },
+    "missing_ids": [],
+    "model": "gpt-6.3-astra",
+    "reasoning_requested": "ultra",
+    "shard_attempts": 3
+  }
+}
