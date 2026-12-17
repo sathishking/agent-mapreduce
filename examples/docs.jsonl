@@ -1,0 +1,12 @@
+{"id":"start","text":"Getting started: Choose New workspace and enter a name."}
+{"id":"members","text":"Inviting colleagues: Open the team space and choose Invite."}
+{"id":"billing","text":"Billing: The workspace owner receives a monthly invoice."}
+{"id":"switch","text":"Switching projects: Use the Team Space menu to switch projects."}
+{"id":"rename","text":"Settings: To rename a workspace, open Settings → General."}
+{"id":"archive","text":"Archiving: Save a copy of your team space before archiving it."}
+{"id":"export","text":"Export: Choose File → Export to download the current page."}
+{"id":"import","text":"Import: Drag the exported pages into your workspace."}
+{"id":"history","text":"Release history: In version 2.0 we renamed “team space” to “workspace”."}
+{"id":"search","text":"Search: Press / to search every page in this workspace."}
+{"id":"share","text":"Sharing: Copy your team space link to share it with a colleague."}
+{"id":"support","text":"Support: Include your workspace name when requesting help."}
