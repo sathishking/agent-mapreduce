@@ -57,6 +57,15 @@ This asks for Ultra reasoning on `gpt-6.3-astra`. For another available model, c
 
 Check the two judgments yourself: `feb-02` searches notes someone already wrote; `feb-03` records a conversation and sends a summary. A useful result would reject the first and accept the second. Model output can vary. Even if coverage is 100%, this run covers **two of 18 records**.
 
+## Install the command
+
+```sh
+python3 -m pip install git+https://github.com/sathishking/agent-mapreduce.git
+agent-mapreduce --help
+```
+
+The runtime has no third-party Python dependencies. The optional Codex backend uses your existing Codex CLI.
+
 ## Use your own data
 
 Supply a nonempty UTF-8 JSONL file. Put one object per line with exactly two nonblank string fields. Give each record a unique, printable ID with no surrounding whitespace.
@@ -93,6 +102,18 @@ python3 -m agent_mapreduce run examples/launches.jsonl \
 Resume revalidates saved shards and reuses the valid ones. Changing the input bytes, selection, shard size, backend, model, or question requires a fresh directory. You can adjust concurrency, retries, and timeout. Use one runner per output directory. See [how validation, checkpoints, and recovery work](ARCHITECTURE.md).
 
 **Control usage.** Start with `--limit 2 --workers 1 --retries 0`. For four shards, `--retries 2` allows up to 12 worker attempts in one invocation. `--workers` controls concurrency. `--timeout` is per Codex attempt in seconds. Neither sets a spending cap. See `python3 -m agent_mapreduce run --help` for all options.
+
+## Verification
+
+On the original Mac, 18 offline tests passed. Re-run the suite with `python3 -m unittest discover -s tests`.
+
+In [one 12-ticket comparison](benchmarks/README.md), every approach returned a verdict for all 12 synthetic support tickets. Literal keyword matching agreed with 6 of the 12 reference labels (0.04 s). Codex with Astra 6.3 Ultra agreed with all 12 in one model call (11.44 s), and again in three concurrent calls (10.65 s). This is one run, not evidence of a general parallel speedup. The three-call run made three times as many model calls.
+
+Rescore the saved predictions without making a live call:
+
+```sh
+python3 benchmarks/compare.py --score benchmarks/sample.json
+```
 
 ## Scope and credit
 

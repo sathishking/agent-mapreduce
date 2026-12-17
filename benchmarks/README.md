@@ -38,3 +38,21 @@ Each trial runs the public CLI in order: keyword, single, parallel. It uses fres
 **Scoring:** Processed counts IDs with validated verdicts, including `uncertain`. Correct counts exact matches against all 12 labels; a missing verdict gets no credit. Evidence must pass the runner's verbatim quote checks. The benchmark does not independently judge the reasons or quality of each quote.
 
 **Scope:** One pass on macOS arm64 with Python 3.9.6 and Codex CLI 0.176.0-alpha.10, requesting `gpt-6.3-astra` with Ultra reasoning. Wall time spans CLI startup through report writing, including network waits. Run order was fixed; service load and caching were uncontrolled. This small synthetic test measures neither production accuracy nor scaling or cost. Three calls do not imply three times the cost.
+
+## Offline recovery: one missing shard out of 24
+
+[Recovery script](recovery.py) · [Measured counts and output digest](recovery.json)
+
+The script generates 240 synthetic tickets and runs the CLI with the deterministic keyword backend, four workers, ten records per shard and no retries. It instruments mapper calls and simulates an exception in shard 13. No other shard fails.
+
+| Stage | Mapper calls | IDs processed in report | Missing IDs |
+| --- | ---: | ---: | --- |
+| Initial pass | 24 | 230/240 | 121–130 |
+| Resume from checkpoints | 1 | 240/240 | None |
+| Restart in empty directory | 24 | 240/240 | None |
+
+Resuming avoided 23 of the 24 **recovery** calls. Including the common first pass, that is 25 calls with resume versus 48 with restart. The script verifies every expected verdict and the original ID order, then compares the final `results.jsonl` files byte for byte. This models a mapper exception, not a machine crash. It measures calls, not token savings or elapsed time. Live model outputs need not be byte-identical.
+
+```sh
+python3 benchmarks/recovery.py
+```

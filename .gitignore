@@ -6,3 +6,7 @@ runs/
 *.log
 .env
 .env.*
+build/
+dist/
+*.egg-info/
+.vercel/
