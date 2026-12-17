@@ -51,7 +51,10 @@ class QualityLoopTests(unittest.TestCase):
         with patch.object(quality_loop, "project_digest", side_effect=["before", "after"]), \
                 patch.object(quality_loop, "check_unit", return_value={"status": "passed"}), \
                 patch.object(quality_loop, "check_recovery", return_value={"status": "passed"}), \
-                patch.object(quality_loop, "check_comparison", return_value={"status": "passed"}):
+                patch.object(quality_loop, "check_comparison", return_value={"status": "passed"}), \
+                patch.object(quality_loop, "check_scale", return_value={"status": "passed"}), \
+                patch.object(quality_loop, "check_scale_recovery", return_value={"status": "passed"}), \
+                patch.object(quality_loop, "check_selection", return_value={"status": "passed"}):
             report = quality_loop.iteration(1)
         self.assertEqual(report["status"], "failed")
         self.assertIsNone(report["tested_sha256"])

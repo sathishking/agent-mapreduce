@@ -72,3 +72,86 @@ source, web assets, and fixtures, and counts from each check. The script stops
 with a nonzero exit after a failure or skip, including when loopback sockets
 are unavailable. It accepts one to five passes and up to 60 seconds between
 passes.
+
+## Scale: same shards, different worker counts
+
+[Benchmark script](scale.py) · [All 18 trials](scale.json)
+
+```sh
+python3 -B benchmarks/scale.py
+```
+
+Three trials per configuration, with the 1/4/8-worker order rotated. Each
+worker gets 100 rows per shard. The same keyword mapper adds a deterministic
+6–48 ms sleep per shard to model wait-heavy service calls.
+
+| Records | Shards | 1 worker | 4 workers | 8 workers |
+| ---: | ---: | ---: | ---: | ---: |
+| 2,400 | 24 | 0.707 s | 0.210 s | 0.135 s |
+| 12,000 | 120 | 3.685 s | 1.008 s | 0.579 s |
+
+Times are medians on one Mac and include validation, checkpoints and
+reduction, but not process startup. All trials covered every ID and produced
+byte-identical output within each record count. At 12,000 records the measured
+peak active workers were 1/4/8, throughput was about 3,256/11,902/20,732 rows
+per second, and median per-run p95 time inside the mapper was about 51–53 ms.
+These trials measure overlapping simulated waits, not a gain in Astra speed,
+provider rate limits, accuracy, or cost. The quality loop checks coverage,
+calls, worker limits, and output hashes, not wall-clock cutoffs.
+
+## What this reproduces, and what it doesn't
+
+[Cognition's Agentic MapReduce](https://devin.ai/blog/agentic-map-reduce)
+motivated the explicit work list, deterministic sharding, independent workers,
+and reduction. Our bounded, read-only example takes a caller-supplied
+selector, uses a deterministic reducer, and resumes the same input and
+configuration. It does not reproduce the article's model-authored selector,
+semantic synthesis of cross-shard findings, or reruns over changed inputs.
+The article's known-case recall is not comparable to our synthetic label
+agreement or our offline recovery and scheduling results.
+
+[DocETL](https://github.com/ucbepic/docetl) already supports declarative LLM
+map/filter/reduce, schema and retry handling, and checkpoints.
+[Ray Data](https://docs.ray.io/en/latest/data/execution-configurations.html#configure-job-level-checkpointing)
+also supports checkpoint recovery. Our focus is a small local runner with explicit
+per-ID coverage, source quotes for matches, and a dashboard that shows failures
+and reuse. None of this is a novelty or performance claim against those projects.
+
+## Scale recovery: scattered failures and a burst
+
+[Recovery script](scale_recovery.py) · [Results and checksums](scale_recovery.json)
+
+```sh
+python3 -B benchmarks/scale_recovery.py
+```
+
+Both scenarios use 12,000 records, 120 shards and 8 workers. With six
+nonadjacent failures the initial pass finished 11,400/12,000 and resume
+made 6 calls instead of 120. With a 24-shard burst the first pass finished
+9,600/12,000 and resume made 24 calls instead of 120. That's 95% and 80%
+fewer **recovery calls**, respectively, not a measured saving in tokens or
+overall costs. Both reached 12,000/12,000 and matched a clean run byte for byte.
+The checks also verify explicit missing IDs and checkpoint reuse events.
+All faults are synthetic mapper exceptions, not a process termination.
+
+## Does 100% coverage mean we considered everything?
+
+[Fixture and script](holdout.py) · [Confusion matrices and metrics](holdout.json)
+
+Run `python3 -B benchmarks/holdout.py --details` to see the exact notes,
+reference labels, and verdicts. These 120 distinct hand-authored documentation
+notes ask whether a current public UI or Help label must change to "workspace."
+The test uses the same deliberately simple, frozen rules in both conditions;
+it does not call Astra.
+
+| Input selection | Selected IDs processed | All true matches surfaced | Precision | Abstentions |
+| --- | ---: | ---: | ---: | ---: |
+| Literal `team space` | 60/60 | 9/40 (22.5%) | 9/13 | 13 |
+| Whole input | 120/120 | 19/40 (47.5%) | 19/34 | 28 |
+
+The literal selector discarded 20 of 40 true positives before the mapper saw
+them. Removing it surfaced 10 additional positives, but also 11 additional
+false positives (counting uncertain references as not confirmed). Both runs
+had 100% selected coverage. This is a synthetic stress case, not a production
+estimate. Track selector recall, mapper precision and recall, execution
+coverage, and abstentions independently.

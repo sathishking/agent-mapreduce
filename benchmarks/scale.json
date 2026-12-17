@@ -1,0 +1,274 @@
+{
+  "mode": "offline_simulated_io_wait",
+  "measured_at_utc": "2026-12-17T09:41:09+00:00",
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.9.6"
+  },
+  "rows_per_shard": 100,
+  "worker_counts": [
+    1,
+    4,
+    8
+  ],
+  "repeats_per_configuration": 3,
+  "runner_retries": 0,
+  "injected_sleep_pattern_ms": [
+    6,
+    12,
+    18,
+    30,
+    48
+  ],
+  "notes": [
+    "Deterministic keyword mapper with local sleeps; zero network or model calls.",
+    "Each of three trials rotates the worker count order. Temporary outputs are fresh.",
+    "Wall time includes CLI entry, parsing, validation, writes, and reduction; fixture generation and post-run verification are excluded.",
+    "p95 is nearest-rank per run on wall time inside the mapper, excluding coordinator queue and checkpoint time.",
+    "All expected IDs/verdicts and byte-identical results are verified for each workload size.",
+    "Timings describe simulated wait overlap on this machine, not Codex speed, accuracy, spend, provider ceilings, or production scaling."
+  ],
+  "workloads": [
+    {
+      "records": 2400,
+      "shards_per_run": 24,
+      "fixture_sha256": "10dee28e22e3e87209bdf062ba51e7e69f8e6bf4139dacf98489190a28dcd900",
+      "all_results_byte_identical": true,
+      "results_sha256": "498bd5d9aaef2819908b81eaf1b84fa53ebbf05c3855f3a1a96676a12482a3b7",
+      "by_worker_count": {
+        "1": {
+          "median_wall_seconds": 0.70679,
+          "median_records_per_second": 3395.63,
+          "median_of_run_p95_mapper_ms": 53.214,
+          "peak_active_mappers": 1,
+          "processed_per_run": 2400,
+          "coverage_per_run": 1.0,
+          "runs": [
+            {
+              "wall_seconds": 0.705049,
+              "records_per_second": 3404.02,
+              "coverage": 1.0,
+              "processed": 2400,
+              "mapper_calls": 24,
+              "peak_active_mappers": 1,
+              "p95_mapper_ms": 53.214
+            },
+            {
+              "wall_seconds": 0.709723,
+              "records_per_second": 3381.6,
+              "coverage": 1.0,
+              "processed": 2400,
+              "mapper_calls": 24,
+              "peak_active_mappers": 1,
+              "p95_mapper_ms": 53.234
+            },
+            {
+              "wall_seconds": 0.70679,
+              "records_per_second": 3395.63,
+              "coverage": 1.0,
+              "processed": 2400,
+              "mapper_calls": 24,
+              "peak_active_mappers": 1,
+              "p95_mapper_ms": 52.455
+            }
+          ]
+        },
+        "4": {
+          "median_wall_seconds": 0.210133,
+          "median_records_per_second": 11421.35,
+          "median_of_run_p95_mapper_ms": 52.736,
+          "peak_active_mappers": 4,
+          "processed_per_run": 2400,
+          "coverage_per_run": 1.0,
+          "runs": [
+            {
+              "wall_seconds": 0.210133,
+              "records_per_second": 11421.35,
+              "coverage": 1.0,
+              "processed": 2400,
+              "mapper_calls": 24,
+              "peak_active_mappers": 4,
+              "p95_mapper_ms": 53.105
+            },
+            {
+              "wall_seconds": 0.20149,
+              "records_per_second": 11911.25,
+              "coverage": 1.0,
+              "processed": 2400,
+              "mapper_calls": 24,
+              "peak_active_mappers": 4,
+              "p95_mapper_ms": 51.835
+            },
+            {
+              "wall_seconds": 0.222224,
+              "records_per_second": 10799.89,
+              "coverage": 1.0,
+              "processed": 2400,
+              "mapper_calls": 24,
+              "peak_active_mappers": 4,
+              "p95_mapper_ms": 52.736
+            }
+          ]
+        },
+        "8": {
+          "median_wall_seconds": 0.134603,
+          "median_records_per_second": 17830.21,
+          "median_of_run_p95_mapper_ms": 51.45,
+          "peak_active_mappers": 8,
+          "processed_per_run": 2400,
+          "coverage_per_run": 1.0,
+          "runs": [
+            {
+              "wall_seconds": 0.134603,
+              "records_per_second": 17830.21,
+              "coverage": 1.0,
+              "processed": 2400,
+              "mapper_calls": 24,
+              "peak_active_mappers": 8,
+              "p95_mapper_ms": 53.067
+            },
+            {
+              "wall_seconds": 0.120058,
+              "records_per_second": 19990.32,
+              "coverage": 1.0,
+              "processed": 2400,
+              "mapper_calls": 24,
+              "peak_active_mappers": 8,
+              "p95_mapper_ms": 51.45
+            },
+            {
+              "wall_seconds": 0.135305,
+              "records_per_second": 17737.75,
+              "coverage": 1.0,
+              "processed": 2400,
+              "mapper_calls": 24,
+              "peak_active_mappers": 8,
+              "p95_mapper_ms": 50.749
+            }
+          ]
+        }
+      }
+    },
+    {
+      "records": 12000,
+      "shards_per_run": 120,
+      "fixture_sha256": "3550c949578df2d56bf4d1280e2d545c3e70fbf9c9e525846fd72724f5051751",
+      "all_results_byte_identical": true,
+      "results_sha256": "130b84fe0827d9e35badc41fe6c8173f1bfcfd89d3a43c7ce158d97266e8b9ae",
+      "by_worker_count": {
+        "1": {
+          "median_wall_seconds": 3.685074,
+          "median_records_per_second": 3256.38,
+          "median_of_run_p95_mapper_ms": 53.272,
+          "peak_active_mappers": 1,
+          "processed_per_run": 12000,
+          "coverage_per_run": 1.0,
+          "runs": [
+            {
+              "wall_seconds": 3.685074,
+              "records_per_second": 3256.38,
+              "coverage": 1.0,
+              "processed": 12000,
+              "mapper_calls": 120,
+              "peak_active_mappers": 1,
+              "p95_mapper_ms": 53.272
+            },
+            {
+              "wall_seconds": 3.602415,
+              "records_per_second": 3331.1,
+              "coverage": 1.0,
+              "processed": 12000,
+              "mapper_calls": 120,
+              "peak_active_mappers": 1,
+              "p95_mapper_ms": 53.21
+            },
+            {
+              "wall_seconds": 3.90765,
+              "records_per_second": 3070.9,
+              "coverage": 1.0,
+              "processed": 12000,
+              "mapper_calls": 120,
+              "peak_active_mappers": 1,
+              "p95_mapper_ms": 56.639
+            }
+          ]
+        },
+        "4": {
+          "median_wall_seconds": 1.008218,
+          "median_records_per_second": 11902.19,
+          "median_of_run_p95_mapper_ms": 53.15,
+          "peak_active_mappers": 4,
+          "processed_per_run": 12000,
+          "coverage_per_run": 1.0,
+          "runs": [
+            {
+              "wall_seconds": 1.003694,
+              "records_per_second": 11955.83,
+              "coverage": 1.0,
+              "processed": 12000,
+              "mapper_calls": 120,
+              "peak_active_mappers": 4,
+              "p95_mapper_ms": 53.119
+            },
+            {
+              "wall_seconds": 1.008218,
+              "records_per_second": 11902.19,
+              "coverage": 1.0,
+              "processed": 12000,
+              "mapper_calls": 120,
+              "peak_active_mappers": 4,
+              "p95_mapper_ms": 53.15
+            },
+            {
+              "wall_seconds": 1.091539,
+              "records_per_second": 10993.65,
+              "coverage": 1.0,
+              "processed": 12000,
+              "mapper_calls": 120,
+              "peak_active_mappers": 4,
+              "p95_mapper_ms": 58.129
+            }
+          ]
+        },
+        "8": {
+          "median_wall_seconds": 0.578809,
+          "median_records_per_second": 20732.23,
+          "median_of_run_p95_mapper_ms": 53.109,
+          "peak_active_mappers": 8,
+          "processed_per_run": 12000,
+          "coverage_per_run": 1.0,
+          "runs": [
+            {
+              "wall_seconds": 0.568938,
+              "records_per_second": 21091.93,
+              "coverage": 1.0,
+              "processed": 12000,
+              "mapper_calls": 120,
+              "peak_active_mappers": 8,
+              "p95_mapper_ms": 53.109
+            },
+            {
+              "wall_seconds": 0.578809,
+              "records_per_second": 20732.23,
+              "coverage": 1.0,
+              "processed": 12000,
+              "mapper_calls": 120,
+              "peak_active_mappers": 8,
+              "p95_mapper_ms": 53.115
+            },
+            {
+              "wall_seconds": 0.584882,
+              "records_per_second": 20516.97,
+              "coverage": 1.0,
+              "processed": 12000,
+              "mapper_calls": 120,
+              "peak_active_mappers": 8,
+              "p95_mapper_ms": 53.094
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

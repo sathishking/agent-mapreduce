@@ -64,6 +64,8 @@ python3 -m pip install git+https://github.com/sathishking/agent-mapreduce.git
 agent-mapreduce --help
 ```
 
+The tested [0.1.0 wheel](https://raw.githubusercontent.com/sathishking/agent-mapreduce/main/packages/agent_mapreduce-0.1.0-py3-none-any.whl) is also available for offline installation. Its SHA-256 is recorded in [packages/SHA256SUMS](packages/SHA256SUMS).
+
 The runtime has no third-party Python dependencies. The optional Codex backend uses your existing Codex CLI.
 
 ## Watch a swarm run

@@ -1,0 +1,163 @@
+{
+  "task": "Current public UI/help label replacement to 'workspace'.",
+  "fixture_sha256": "25b243a7898a2f3f4b3b8165ec70b09560ac65b1e5fe3c87c09f156f58926c44",
+  "labeled_fixture_sha256": "94dd1dfc423c9acd28580301a8a59ab1472f11cc665684f90f0aebd096998c50",
+  "reference_counts": {
+    "match": 40,
+    "no_match": 40,
+    "uncertain": 40
+  },
+  "interpretation": "A match prediction is positive; gold uncertain is not a confirmed positive. A true match that is filtered out or abstained on is missed in corpus recall. Coverage counts returned verdicts, including uncertain.",
+  "limitation": "120 unique hand-authored, class-balanced cases with one reference annotator; not an independent sample of production traffic, a model evaluation or a claim that broad selection globally improves accuracy. Both arms use the same frozen, intentionally weak local rules.",
+  "literal": {
+    "selector": "team space",
+    "selected": 60,
+    "processed": 60,
+    "total": 120,
+    "coverage_of_selected": 1.0,
+    "coverage_of_corpus": 0.5,
+    "positive_selector_recall": 0.5,
+    "positive_precision": 0.6923,
+    "positive_recall_selected": 0.45,
+    "positive_recall_corpus": 0.225,
+    "abstentions": 13,
+    "abstentions_on_true_positives": 3,
+    "abstention_rate_processed": 0.2167,
+    "three_class_agreement_on_processed": 0.5333,
+    "confusion_by_reference_label": {
+      "match": {
+        "match": 9,
+        "no_match": 8,
+        "uncertain": 3,
+        "not_selected": 20
+      },
+      "no_match": {
+        "match": 3,
+        "no_match": 15,
+        "uncertain": 2,
+        "not_selected": 20
+      },
+      "uncertain": {
+        "match": 1,
+        "no_match": 11,
+        "uncertain": 8,
+        "not_selected": 20
+      }
+    },
+    "missed_positive_ids": [
+      "case-006",
+      "case-007",
+      "case-009",
+      "case-010",
+      "case-012",
+      "case-014",
+      "case-015",
+      "case-016",
+      "case-017",
+      "case-018",
+      "case-020",
+      "case-021",
+      "case-022",
+      "case-023",
+      "case-024",
+      "case-025",
+      "case-026",
+      "case-027",
+      "case-028",
+      "case-029",
+      "case-030",
+      "case-031",
+      "case-032",
+      "case-033",
+      "case-034",
+      "case-035",
+      "case-036",
+      "case-037",
+      "case-038",
+      "case-039",
+      "case-040"
+    ],
+    "true_positive_ids_excluded_by_selector": [
+      "case-021",
+      "case-022",
+      "case-023",
+      "case-024",
+      "case-025",
+      "case-026",
+      "case-027",
+      "case-028",
+      "case-029",
+      "case-030",
+      "case-031",
+      "case-032",
+      "case-033",
+      "case-034",
+      "case-035",
+      "case-036",
+      "case-037",
+      "case-038",
+      "case-039",
+      "case-040"
+    ]
+  },
+  "broad": {
+    "selector": "(none)",
+    "selected": 120,
+    "processed": 120,
+    "total": 120,
+    "coverage_of_selected": 1.0,
+    "coverage_of_corpus": 1.0,
+    "positive_selector_recall": 1.0,
+    "positive_precision": 0.5588,
+    "positive_recall_selected": 0.475,
+    "positive_recall_corpus": 0.475,
+    "abstentions": 28,
+    "abstentions_on_true_positives": 6,
+    "abstention_rate_processed": 0.2333,
+    "three_class_agreement_on_processed": 0.5083,
+    "confusion_by_reference_label": {
+      "match": {
+        "match": 19,
+        "no_match": 15,
+        "uncertain": 6,
+        "not_selected": 0
+      },
+      "no_match": {
+        "match": 12,
+        "no_match": 24,
+        "uncertain": 4,
+        "not_selected": 0
+      },
+      "uncertain": {
+        "match": 3,
+        "no_match": 19,
+        "uncertain": 18,
+        "not_selected": 0
+      }
+    },
+    "missed_positive_ids": [
+      "case-006",
+      "case-007",
+      "case-009",
+      "case-010",
+      "case-012",
+      "case-014",
+      "case-015",
+      "case-016",
+      "case-017",
+      "case-018",
+      "case-020",
+      "case-025",
+      "case-026",
+      "case-028",
+      "case-029",
+      "case-031",
+      "case-034",
+      "case-035",
+      "case-036",
+      "case-039",
+      "case-040"
+    ],
+    "true_positive_ids_excluded_by_selector": []
+  }
+}

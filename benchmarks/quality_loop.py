@@ -111,6 +111,67 @@ def check_comparison():
                        for name, row in scores.items()}}
 
 
+def check_scale():
+    actual = json_command("benchmarks/scale.py")
+    saved = json.loads((ROOT / "benchmarks" / "scale.json").read_text(encoding="utf-8"))
+    for field in ("mode", "rows_per_shard", "worker_counts", "repeats_per_configuration"):
+        checked(actual[field] == saved[field], "scale_config_changed")
+    checked(len(actual["workloads"]) == len(saved["workloads"]) == 2, "missing_scale_workload")
+    rows = []
+    for workload, expected in zip(actual["workloads"], saved["workloads"]):
+        for field in ("records", "fixture_sha256", "results_sha256", "shards_per_run"):
+            checked(workload[field] == expected[field], "scale_snapshot_mismatch")
+        checked(workload["all_results_byte_identical"], "scale_output_varies")
+        by_worker = {}
+        for workers in actual["worker_counts"]:
+            metrics = workload["by_worker_count"][str(workers)]
+            checked(len(metrics["runs"]) == actual["repeats_per_configuration"], "incomplete_scale_trials")
+            for trial in metrics["runs"]:
+                checked(trial["processed"] == workload["records"] and trial["coverage"] == 1.0
+                        and trial["mapper_calls"] == workload["shards_per_run"]
+                        and 1 <= trial["peak_active_mappers"] <= workers, "scale_invariant_failed")
+            by_worker[str(workers)] = {k: metrics[k] for k in
+                                       ("median_wall_seconds", "median_records_per_second",
+                                        "median_of_run_p95_mapper_ms", "peak_active_mappers")}
+        rows.append({"records": workload["records"], "results_sha256": workload["results_sha256"],
+                     "by_worker_count": by_worker})
+    return {"status": "passed", "measurement": "offline_simulated_io_wait", "workloads": rows}
+
+
+def check_scale_recovery():
+    actual = json_command("benchmarks/scale_recovery.py")
+    saved = json.loads((ROOT / "benchmarks" / "scale_recovery.json").read_text(encoding="utf-8"))
+    for field in ("mode", "records", "shards", "workers", "fixture_sha256"):
+        checked(actual[field] == saved[field], "large_recovery_config_changed")
+    checked(actual["scenarios"].keys() == saved["scenarios"].keys(), "missing_recovery_scenario")
+    scenarios = {}
+    for name, current in actual["scenarios"].items():
+        expected = saved["scenarios"][name]
+        for field in ("failed_shards", "byte_identical_results", "results_sha256",
+                      "recovery_calls_saved", "total_calls_after_resume", "total_calls_after_restart"):
+            checked(current[field] == expected[field], "large_recovery_snapshot_mismatch")
+        checked(current["byte_identical_results"], "large_recovery_output_varies")
+        for stage in ("first_pass", "resume", "restart"):
+            delta = {k: v for k, v in current[stage].items() if k != "wall_seconds"}
+            expected_delta = {k: v for k, v in expected[stage].items() if k != "wall_seconds"}
+            checked(delta == expected_delta, "large_recovery_stage_mismatch")
+        scenarios[name] = {"first_pass": current["first_pass"]["processed"],
+                           "recovered": current["resume"]["processed"],
+                           "resume_calls": current["resume"]["mapper_calls"],
+                           "restart_calls": current["restart"]["mapper_calls"]}
+    return {"status": "passed", "scenarios": scenarios}
+
+
+def check_selection():
+    data = json_command("benchmarks/holdout.py")
+    saved = json.loads((ROOT / "benchmarks" / "holdout.json").read_text(encoding="utf-8"))
+    checked(data == saved, "selection_snapshot_mismatch")
+    fields = ("selected", "processed", "total", "positive_selector_recall",
+              "positive_precision", "positive_recall_corpus", "abstentions")
+    return {"status": "passed", **{name: {k: data[name][k] for k in fields}
+                                  for name in ("literal", "broad")}}
+
+
 def timestamp():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -134,7 +195,9 @@ def iteration(index):
         return {**output, "status": "failed", "input_check": before}
     output["tested_sha256"] = before["sha256"]
     checks = {name: guarded(check) for name, check in (
-        ("unit", check_unit), ("recovery", check_recovery), ("comparison", check_comparison))}
+        ("unit", check_unit), ("recovery", check_recovery), ("comparison", check_comparison),
+        ("scale", check_scale), ("scale_recovery", check_scale_recovery),
+        ("selection", check_selection))}
     after = guarded(lambda: {"sha256": project_digest()})
     output["checks"] = checks
     if after != before:

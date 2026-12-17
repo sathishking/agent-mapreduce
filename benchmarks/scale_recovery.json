@@ -1,0 +1,133 @@
+{
+  "mode": "offline_injected_fault_recovery",
+  "measured_at_utc": "2026-12-17T09:42:25+00:00",
+  "records": 12000,
+  "shards": 120,
+  "rows_per_shard": 100,
+  "workers": 8,
+  "runner_retries": 0,
+  "injected_sleep_pattern_ms": [
+    6,
+    12,
+    18,
+    30,
+    48
+  ],
+  "fixture_sha256": "3550c949578df2d56bf4d1280e2d545c3e70fbf9c9e525846fd72724f5051751",
+  "notes": [
+    "Keyword mapper and local simulated sleep; deterministic exceptions on the first pass only.",
+    "Counts include failed mapper attempts. Resume uses the same work directory; restart uses a fresh directory.",
+    "The script verifies the exact missing IDs, all expected labels and ID order, completion events, and byte equality.",
+    "One timing per stage in fixed order on this machine, including checkpoint and report writes. Not a speedup, production service, or crash-recovery claim."
+  ],
+  "scenarios": {
+    "six_nonadjacent": {
+      "failed_shards": [
+        3,
+        22,
+        41,
+        60,
+        79,
+        98
+      ],
+      "first_pass": {
+        "mapper_calls": 120,
+        "reused_shards": 0,
+        "processed": 11400,
+        "missing": 600,
+        "coverage": 0.95,
+        "complete": false,
+        "wall_seconds": 0.620477,
+        "exit_code": 1
+      },
+      "resume": {
+        "mapper_calls": 6,
+        "reused_shards": 114,
+        "processed": 12000,
+        "missing": 0,
+        "coverage": 1.0,
+        "complete": true,
+        "wall_seconds": 0.197977,
+        "exit_code": 0
+      },
+      "restart": {
+        "mapper_calls": 120,
+        "reused_shards": 0,
+        "processed": 12000,
+        "missing": 0,
+        "coverage": 1.0,
+        "complete": true,
+        "wall_seconds": 0.618227,
+        "exit_code": 0
+      },
+      "recovery_calls_saved": 114,
+      "total_calls_after_resume": 126,
+      "total_calls_after_restart": 240,
+      "byte_identical_results": true,
+      "results_sha256": "130b84fe0827d9e35badc41fe6c8173f1bfcfd89d3a43c7ce158d97266e8b9ae"
+    },
+    "24_shard_burst": {
+      "failed_shards": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72
+      ],
+      "first_pass": {
+        "mapper_calls": 120,
+        "reused_shards": 0,
+        "processed": 9600,
+        "missing": 2400,
+        "coverage": 0.8,
+        "complete": false,
+        "wall_seconds": 0.589411,
+        "exit_code": 1
+      },
+      "resume": {
+        "mapper_calls": 24,
+        "reused_shards": 96,
+        "processed": 12000,
+        "missing": 0,
+        "coverage": 1.0,
+        "complete": true,
+        "wall_seconds": 0.254447,
+        "exit_code": 0
+      },
+      "restart": {
+        "mapper_calls": 120,
+        "reused_shards": 0,
+        "processed": 12000,
+        "missing": 0,
+        "coverage": 1.0,
+        "complete": true,
+        "wall_seconds": 0.61472,
+        "exit_code": 0
+      },
+      "recovery_calls_saved": 96,
+      "total_calls_after_resume": 144,
+      "total_calls_after_restart": 240,
+      "byte_identical_results": true,
+      "results_sha256": "130b84fe0827d9e35badc41fe6c8173f1bfcfd89d3a43c7ce158d97266e8b9ae"
+    }
+  }
+}
